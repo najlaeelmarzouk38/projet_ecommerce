@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="form">
+  <h2>Register</h2>
+  <input id="name" placeholder="Name">
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="register()">Register</button>
+</div>
+
+<script>
+function register() {
+  // جلب القيم من input fields
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  // Validation
+  if (!name || !email || !password) {
+    alert("All fields are required");
+    return;
+  }
+
+  // POST request لل-backend
+  fetch("http://localhost:4000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password })
+  })
+  .then(res => res.json().then(data => ({status: res.status, body: data})))
+  .then(({status, body}) => {
+    // Alert message من backend
+    alert(body.message);
+
+    // إذا register نجح → redirect ل-login.html
+    if (status === 201) {
+      window.location.href = "login.html";
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Server error");
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="form">
+  <h2>Login</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+  // جلب القيم من input fields
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  // Validation
+  if (!email || !password) {
+    alert("All fields are required");
+    return;
+  }
+
+  // POST request لل-backend
+  fetch("http://localhost:4000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  })
+  .then(res => res.json().then(data => ({status: res.status, body: data})))
+  .then(({status, body}) => {
+    if (status === 200 && body.token) {
+      // تخزين JWT token
+      localStorage.setItem("token", body.token);
+      alert("Login successful!");
+
+      // Redirect للصفحة الرئيسية (Products)
+      window.location.href = "index.html";
+    } else {
+      // رسالة خطأ من backend
+      alert(body.message);
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Server error");
+  });
+}
+</script>
+
+</body>
+</html>
+

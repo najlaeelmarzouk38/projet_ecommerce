@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  transition: background 0.3s;
+}
+
+/* NAVBAR */
+nav {
+  background: #1e293b;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+nav a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #16a34a;
+  transform: scale(1.05);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s;
+}
+
+/* HEADINGS */
+h2 {
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 20px;
+  transition: color 0.3s;
+}
+
+h2:hover {
+  color: #16a34a;
+}
+
+/* FORMS */
+.form {
+  max-width: 400px;
+  background: white;
+  padding: 25px;
+  margin: 50px auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.form:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.form input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 5px #2563eb;
+}
+
+.form button {
+  width: 100%;
+  padding: 10px;
+  background: #16a34a;
+  border: none;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.form button:hover {
+  background: #128c2c;
+  transform: scale(1.05);
+}
+
+/* PRODUCTS GRID */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.card img:hover {
+  transform: scale(1.05);
+}
+
+.card button {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.card button:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* CART */
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+  transition: background 0.3s, transform 0.2s;
+}
+
+.cart-item:hover {
+  background: #f0f9ff;
+  transform: translateX(3px);
+}
+
+.cart-item p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.cart-item button {
+  margin-left: 5px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.cart-item button:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+.cart-item button:first-of-type, 
+.cart-item button:nth-of-type(2) {
+  background: #2563eb;
+  color: white;
+}
+
+.cart-item button.remove {
+  background: #ef4444;
+  color: white;
+}
+
+/* Checkout */
+.checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #16a34a;
+  color: white;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.checkout-btn:hover {
+  background: #128c2c;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item p {
+    margin-bottom: 10px;
+  }
+}
